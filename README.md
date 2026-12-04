@@ -1,5 +1,9 @@
+
 ## A. FSM загвар
 
+Доорх төлөвийн диаграмм нь GumballMachine системийн боломжит төлөвүүд болон тэдгээрийн хоорондын шилжилтийг харуулна.
+
+```mermaid
 stateDiagram-v2
     [*] --> IDLE : n > 0
     [*] --> SOLD_OUT : n == 0
@@ -19,6 +23,13 @@ stateDiagram-v2
     SOLD_OUT --> SOLD_OUT : ejectCoin
     SOLD_OUT --> SOLD_OUT : turnCrank
     SOLD_OUT --> IDLE : refill(n > 0)
+```
+
+**Тайлбар:**
+- `IDLE` — машин зоос хүлээн авах боломжтой төлөв.
+- `READY` — зоос хийгдсэн, бохь гаргахад бэлэн төлөв.
+- `SOLD_OUT` — бохь дууссан төлөв.
+- `refill(n <= 0)` үйлдэл нь бүх төлөвт `false` буцааж, төлөвийг өөрчлөхгүй.
 
 ## B. Шилжилтэд суурилсан тест
 
@@ -48,7 +59,7 @@ stateDiagram-v2
 
 ```bash
 mvn clean test 2>&1 | tee results/mvn-test-B.txt
-````
+```
 
 Үр дүн:
 
