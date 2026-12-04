@@ -1,25 +1,24 @@
 ## A. FSM загвар
 
-````mermaid
 stateDiagram-v2
-    [*] --> IDLE : new GumballMachine(n) [n > 0]
-    [*] --> SOLD_OUT : new GumballMachine(n) [n == 0]
+    [*] --> IDLE : n > 0
+    [*] --> SOLD_OUT : n == 0
 
-    IDLE --> READY : insertCoin / hasCoin=true (true)
-    IDLE --> IDLE : ejectCoin / ignored (false)
-    IDLE --> IDLE : turnCrank / ignored (false)
-    IDLE --> IDLE : refill(n>0) / gumballs+=n (true)
+    IDLE --> READY : insertCoin
+    IDLE --> IDLE : ejectCoin
+    IDLE --> IDLE : turnCrank
+    IDLE --> IDLE : refill(n > 0)
 
-    READY --> READY : insertCoin / ignored (false)
-    READY --> IDLE : ejectCoin / hasCoin=false (true)
-    READY --> IDLE : turnCrank [gumballs>1] / dispense
-    READY --> SOLD_OUT : turnCrank [gumballs==1] / dispense
-    READY --> READY : refill(n>0) / gumballs+=n (true)
+    READY --> READY : insertCoin
+    READY --> IDLE : ejectCoin
+    READY --> IDLE : turnCrank [gumballs > 1]
+    READY --> SOLD_OUT : turnCrank [gumballs == 1]
+    READY --> READY : refill(n > 0)
 
-    SOLD_OUT --> SOLD_OUT : insertCoin / return coin (false)
-    SOLD_OUT --> SOLD_OUT : ejectCoin / ignored (false)
-    SOLD_OUT --> SOLD_OUT : turnCrank / ignored (false)
-    SOLD_OUT --> IDLE : refill(n>0) / gumballs+=n (true)
+    SOLD_OUT --> SOLD_OUT : insertCoin
+    SOLD_OUT --> SOLD_OUT : ejectCoin
+    SOLD_OUT --> SOLD_OUT : turnCrank
+    SOLD_OUT --> IDLE : refill(n > 0)
 
 ## B. Шилжилтэд суурилсан тест
 
@@ -27,23 +26,21 @@ stateDiagram-v2
 
 | № | Эхлэх төлөв | Үйлдэл | Нөхцөл | Шилжих төлөв | Тестийн метод |
 |---|---|---|---|---|---|
-| 1 | Эхлэл | Constructor | n > 0 | IDLE | idleEjectCoinIsIgnored |
-| 2 | Эхлэл | Constructor | n = 0 | SOLD_OUT | soldOutInsertCoinIsIgnored |
-| 3 | IDLE | insertCoin | — | READY | idleInsertCoinMovesToReady |
-| 4 | IDLE | ejectCoin | — | IDLE | idleEjectCoinIsIgnored |
-| 5 | IDLE | turnCrank | — | IDLE | idleTurnCrankIsIgnored |
-| 6 | IDLE | refill(n) | n > 0 | IDLE | idleRefillKeepsIdle |
-| 7 | READY | insertCoin | — | READY | readyInsertCoinIsIgnored |
-| 8 | READY | ejectCoin | — | IDLE | readyEjectCoinMovesToIdle |
-| 9 | READY | turnCrank | gumballs > 1 | IDLE | readyTurnCrankWithMultipleGumballsMovesToIdle |
-| 10 | READY | turnCrank | gumballs == 1 | SOLD_OUT | readyTurnCrankWithLastGumballMovesToSoldOut |
-| 11 | READY | refill(n) | n > 0 | READY | readyRefillKeepsReady |
-| 12 | SOLD_OUT | insertCoin | — | SOLD_OUT | soldOutInsertCoinIsIgnored |
-| 13 | SOLD_OUT | ejectCoin | — | SOLD_OUT | soldOutEjectCoinIsIgnored |
-| 14 | SOLD_OUT | turnCrank | — | SOLD_OUT | soldOutTurnCrankIsIgnored |
-| 15 | SOLD_OUT | refill(n) | n > 0 | IDLE | soldOutRefillMovesToIdle |
+| 1 | IDLE | insertCoin | — | READY | idleInsertCoinMovesToReady |
+| 2 | IDLE | ejectCoin | — | IDLE | idleEjectCoinIsIgnored |
+| 3 | IDLE | turnCrank | — | IDLE | idleTurnCrankIsIgnored |
+| 4 | IDLE | refill(n) | n > 0 | IDLE | idleRefillKeepsIdle |
+| 5 | READY | insertCoin | — | READY | readyInsertCoinIsIgnored |
+| 6 | READY | ejectCoin | — | IDLE | readyEjectCoinMovesToIdle |
+| 7 | READY | turnCrank | gumballs > 1 | IDLE | readyTurnCrankWithMultipleGumballsMovesToIdle |
+| 8 | READY | turnCrank | gumballs == 1 | SOLD_OUT | readyTurnCrankWithLastGumballMovesToSoldOut |
+| 9 | READY | refill(n) | n > 0 | READY | readyRefillKeepsReady |
+| 10 | SOLD_OUT | insertCoin | — | SOLD_OUT | soldOutInsertCoinIsIgnored |
+| 11 | SOLD_OUT | ejectCoin | — | SOLD_OUT | soldOutEjectCoinIsIgnored |
+| 12 | SOLD_OUT | turnCrank | — | SOLD_OUT | soldOutTurnCrankIsIgnored |
+| 13 | SOLD_OUT | refill(n) | n > 0 | IDLE | soldOutRefillMovesToIdle |
 
-**Нэмэлт нөхцөл:** `refill(n <= 0)` үйлдэл нь `false` буцааж, машины төлөв болон бохины тоог өөрчлөхгүй. Үүнийг `refillWithNonPositiveAmountIsRejected()` тестээр шалгасан.
+**Нэмэлт нөхцөл:** `refill(n <= 0)` нь `false` буцааж, машины төлөв болон бохины тоог өөрчлөхгүй. Үүнийг `refillWithNonPositiveAmountIsRejected()` тестээр шалгасан.
 
 ### Тестийн үр дүн
 
