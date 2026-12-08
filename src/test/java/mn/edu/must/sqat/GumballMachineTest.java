@@ -159,4 +159,23 @@ class GumballMachineTest {
         assertEquals(GumballMachine.State.IDLE, machine.getState());
         assertEquals(3, machine.getGumballs());
     }
+
+    // D1: Regression test for the last-gumball coin-state bug
+    @Test
+    void dispensingLastGumballShouldClearCoinState() {
+        GumballMachine machine = new GumballMachine(1);
+
+        // Хэрэглэгч зоос хийнэ.
+        assertTrue(machine.insertCoin());
+        assertEquals(GumballMachine.State.READY, machine.getState());
+        assertTrue(machine.hasCoin());
+
+        // Сүүлчийн бохийг гаргана.
+        assertTrue(machine.turnCrank());
+
+        // Машин SOLD_OUT төлөвт шилжиж, зоосны төлөв цэвэрлэгдсэн байх ёстой.
+        assertEquals(GumballMachine.State.SOLD_OUT, machine.getState());
+        assertEquals(0, machine.getGumballs());
+        assertFalse(machine.hasCoin());
+    }
 }
