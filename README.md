@@ -1,3 +1,29 @@
+# F.CSA313 — Lab 12
+## Model-Based Testing and Mini Model Checker
+
+- Оюутны нэр: С.Чингэрэл
+- Оюутны ID: B232270010
+
+### Орчны мэдээлэл
+
+#### Java хувилбар
+```bash
+java -version
+openjdk version "21.0.13.1" 2026-11-17
+OpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)
+```
+
+### Maven хувилбар
+```bash
+mvn -version
+Apache Maven 3.9.9
+Maven home: /usr/share/maven
+Java version: 21.0.13.1, vendor: Debian, runtime: /usr/lib/jvm/java-21-openjdk-amd64
+Default locale: en_US, platform encoding: UTF-8
+OS name: "linux", version: "6.12.117+deb13-amd64", arch: "amd64", family: "unix"
+```
+
 ## A. FSM загвар
 
 Доорх төлөвийн диаграмм нь GumballMachine системийн боломжит төлөвүүд болон тэдгээрийн хоорондын шилжилтийг харуулна.
